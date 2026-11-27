@@ -1,0 +1,200 @@
+/* Statistik Indonesia — gaya sistem saja, tanpa font atau gambar luar. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1e293b;
+  background: #f1f5f9;
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+.site-header {
+  background: linear-gradient(135deg, #0b2a4a 0%, #1f4e79 60%, #0e7c7b 100%);
+  color: #fff;
+  padding: 34px 0 26px;
+}
+.site-header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.5px; }
+.site-header p { margin: 6px 0 0; color: #dbeafe; font-size: 1rem; }
+
+.main-nav { background: #0b2a4a; position: sticky; top: 0; z-index: 10; }
+.main-nav .wrap { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 0; padding-bottom: 0; }
+.main-nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 12px 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-bottom: 3px solid transparent;
+}
+.main-nav a:hover { color: #fff; background: #123a5c; }
+.main-nav a.active { color: #fff; border-bottom-color: #38bdf8; background: #123a5c; }
+
+main { padding: 24px 0 40px; }
+
+.page { display: none; }
+.page.active { display: block; }
+
+h2 { font-size: 1.6rem; margin: 4px 0 8px; color: #0b2a4a; }
+h3 { font-size: 1.15rem; margin: 0 0 10px; color: #0b2a4a; }
+.lead { font-size: 1.05rem; color: #475569; margin: 0 0 22px; max-width: 760px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.cards-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+
+.stat-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #1f4e79;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.stat-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; color: #64748b; font-weight: 700; }
+.stat-value { font-size: 1.55rem; font-weight: 800; color: #0b2a4a; margin: 6px 0 2px; }
+.stat-note { font-size: 0.85rem; color: #64748b; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.grid-2 .panel { margin-bottom: 0; }
+
+.panel-note { font-size: 0.88rem; color: #64748b; margin: 8px 0 0; }
+
+canvas { width: 100%; display: block; }
+
+.top-list { list-style: none; margin: 0; padding: 0; }
+.top-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef2f7;
+}
+.top-list li:last-child { border-bottom: none; }
+.rank {
+  width: 28px; height: 28px; flex: none;
+  background: #1f4e79; color: #fff; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem;
+}
+.prov-name { font-weight: 600; flex: 1; }
+.prov-pop { color: #475569; font-size: 0.92rem; }
+
+/* Bilah struktur umur dan sektor */
+.age-row, .sector-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 150px;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef2f7;
+}
+.age-row:last-child, .sector-row:last-child { border-bottom: none; }
+.age-label, .sector-label { font-weight: 600; font-size: 0.92rem; }
+.age-track, .sector-track {
+  height: 14px; background: #e2e8f0; border-radius: 7px; overflow: hidden;
+}
+.age-fill { height: 100%; background: #1f4e79; border-radius: 7px; }
+.sector-fill { height: 100%; background: #0e7c7b; border-radius: 7px; }
+.age-value, .sector-value { text-align: right; font-size: 0.92rem; color: #334155; }
+
+/* Kontrol */
+.controls {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;
+  margin-bottom: 12px;
+}
+.controls label { font-size: 0.9rem; font-weight: 600; color: #334155; display: flex; flex-direction: column; gap: 4px; }
+.controls input, .controls select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  min-width: 220px;
+}
+.controls input:focus, .controls select:focus { outline: 2px solid #38bdf8; border-color: #38bdf8; }
+
+/* Tabel */
+.table-wrap { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 560px; }
+.data-table th, .data-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+.data-table th { background: #f8fafc; color: #0b2a4a; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.3px; }
+.data-table tbody tr:hover { background: #f8fafc; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .empty { text-align: center; color: #64748b; padding: 20px; }
+.data-table tfoot td { background: #f8fafc; }
+
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 20px;
+  font-weight: 700; font-size: 0.85rem;
+}
+.badge-high { background: #dcfce7; color: #166534; }
+.badge-mid { background: #dbeafe; color: #1e40af; }
+.badge-low { background: #fee2e2; color: #991b1b; }
+
+.winner { font-weight: 800; color: #0b2a4a; }
+.cmp-note { font-size: 0.88rem; color: #64748b; margin: 10px 0 0; }
+
+.kv div {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid #eef2f7;
+}
+.kv div:last-child { border-bottom: none; }
+.kv span { color: #475569; }
+.kv strong { color: #0b2a4a; text-align: right; }
+
+.source-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-size: 0.92rem;
+}
+.source-box h3 { margin-bottom: 6px; }
+.source-box ul { margin: 8px 0; padding-left: 20px; }
+.source-box li { margin-bottom: 4px; }
+
+.site-footer {
+  background: #0b2a4a; color: #cbd5e1;
+  padding: 20px 0; font-size: 0.88rem;
+}
+.site-footer p { margin: 0; }
+
+/* Responsif */
+@media (max-width: 760px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .site-header h1 { font-size: 1.55rem; }
+  h2 { font-size: 1.35rem; }
+  .age-row, .sector-row { grid-template-columns: 110px 1fr 96px; }
+  .age-label, .sector-label { font-size: 0.85rem; }
+  .age-value, .sector-value { font-size: 0.85rem; }
+  .controls input, .controls select { min-width: 0; width: 100%; }
+  .controls label { flex: 1 1 100%; }
+}
+
+@media (max-width: 430px) {
+  .wrap { padding: 0 14px; }
+  .main-nav a { padding: 10px 9px; font-size: 0.85rem; }
+  .stat-value { font-size: 1.35rem; }
+  .age-row, .sector-row { grid-template-columns: 1fr; gap: 4px; }
+  .age-value, .sector-value { text-align: left; }
+  .panel { padding: 14px; }
+}

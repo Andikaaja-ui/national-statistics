@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistik Indonesia — Data Resmi BPS 2024</title>
+<meta name="description" content="Statistik Indonesia: penduduk, ekonomi, ketenagakerjaan, dan data resmi Badan Pusat Statistik (BPS) tahun 2024.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <h1>Statistik Indonesia</h1>
+    <p>Angka resmi Badan Pusat Statistik (BPS) · Tahun 2024</p>
+  </div>
+</header>
+
+<nav class="main-nav" aria-label="Navigasi utama">
+  <div class="wrap">
+    <a href="#/" data-route="home">Beranda</a>
+    <a href="#/population" data-route="population">Penduduk</a>
+    <a href="#/economy" data-route="economy">Ekonomi</a>
+    <a href="#/employment" data-route="employment">Ketenagakerjaan</a>
+    <a href="#/data" data-route="data">Data &amp; Sumber</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ BERANDA ============ -->
+  <section class="page" id="page-home">
+    <h2>Indonesia dalam Angka 2024</h2>
+    <p class="lead">Tujuh indikator utama Indonesia tahun 2024, dari jumlah penduduk sampai Indeks Pembangunan Manusia. Semua angka bersumber dari publikasi resmi Badan Pusat Statistik (BPS) dan ditampilkan dalam bentuk yang dibulatkan.</p>
+
+    <div class="cards" id="indicator-cards"></div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Pertumbuhan Ekonomi 2019–2024</h3>
+        <p class="panel-note">PDB tumbuh 5,03% pada 2024, setelah sempat -2,07% pada 2020.</p>
+        <canvas id="chart-gdp-mini" aria-label="Grafik batang pertumbuhan ekonomi 2019 sampai 2024"></canvas>
+      </div>
+      <div class="panel">
+        <h3>Provinsi Terpadat</h3>
+        <p class="panel-note">Lima provinsi dengan penduduk terbanyak tahun 2024.</p>
+        <ol class="top-list" id="top-provinces"></ol>
+        <p class="panel-note">Jawa Barat, Jawa Timur, dan Jawa Tengah bersama-sama dihuni lebih dari 45% penduduk Indonesia.</p>
+      </div>
+    </div>
+
+    <div class="source-box">
+      <strong>Sumber data:</strong> Badan Pusat Statistik (BPS) — Statistik Indonesia 2025, Berita Resmi Statistik, Keadaan Angkatan Kerja di Indonesia Agustus 2024, Profil Kemiskinan di Indonesia September 2024, dan Indeks Pembangunan Manusia 2024. Angka dibulatkan.
+    </div>
+  </section>
+
+  <!-- ============ PENDUDUK ============ -->
+  <section class="page" id="page-population">
+    <h2>Penduduk Indonesia</h2>
+    <p class="lead">Jumlah penduduk Indonesia mencapai 281,6 juta jiwa pada 2024, tersebar di 38 provinsi dan 6 gugus pulau.</p>
+
+    <div class="cards cards-4">
+      <div class="stat-card"><div class="stat-label">Jumlah Penduduk</div><div class="stat-value" id="pop-total">281,6 juta</div><div class="stat-note">Estimasi pertengahan 2024</div></div>
+      <div class="stat-card"><div class="stat-label">Laju Pertumbuhan</div><div class="stat-value" id="pop-growth">1,09%</div><div class="stat-note">Per tahun</div></div>
+      <div class="stat-card"><div class="stat-label">Kepadatan</div><div class="stat-value" id="pop-density">147 jiwa/km²</div><div class="stat-note">Rata-rata nasional</div></div>
+      <div class="stat-card"><div class="stat-label">Laki-laki : Perempuan</div><div class="stat-value" id="pop-sex">141,2 jt : 140,4 jt</div><div class="stat-note">Rasio jenis kelamin 100,5</div></div>
+    </div>
+
+    <div class="panel">
+      <h3>Struktur Umur 2024</h3>
+      <p class="panel-note">Indonesia masih dalam bonus demografi: hampir tujuh dari sepuluh penduduk berusia produktif (15–64 tahun).</p>
+      <div id="age-bars"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Penduduk menurut Provinsi</h3>
+      <div class="controls">
+        <label>Cari provinsi <input type="search" id="pop-search" placeholder="cth: Jawa Barat, Bali…" autocomplete="off"></label>
+        <label>Pulau
+          <select id="pop-island"></select>
+        </label>
+      </div>
+      <p class="panel-note" id="pop-count"></p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Provinsi</th><th>Pulau</th><th>Penduduk (juta)</th><th>Pangsa</th><th>Kepadatan (jiwa/km²)</th><th>IPM</th></tr></thead>
+          <tbody id="pop-table-body"></tbody>
+        </table>
+      </div>
+      <p class="panel-note">DKI Jakarta adalah provinsi terpadat (15.904 jiwa/km²), sementara Papua Selatan paling jarang (4 jiwa/km²). IPM adalah Indeks Pembangunan Manusia 2024.</p>
+    </div>
+  </section>
+
+  <!-- ============ EKONOMI ============ -->
+  <section class="page" id="page-economy">
+    <h2>Ekonomi Indonesia</h2>
+    <p class="lead">PDB Indonesia 2024 mencapai Rp 22.139 triliun dengan pertumbuhan 5,03% dan inflasi 1,57%.</p>
+
+    <div class="cards cards-4">
+      <div class="stat-card"><div class="stat-label">PDB</div><div class="stat-value" id="eco-gdp">Rp 22.139 triliun</div><div class="stat-note">Harga berlaku 2024</div></div>
+      <div class="stat-card"><div class="stat-label">PDB per Kapita</div><div class="stat-value" id="eco-percapita">Rp 78,6 juta</div><div class="stat-note">Per tahun 2024</div></div>
+      <div class="stat-card"><div class="stat-label">Pertumbuhan Ekonomi</div><div class="stat-value" id="eco-growth">5,03%</div><div class="stat-note">2024, y-on-y</div></div>
+      <div class="stat-card"><div class="stat-label">Inflasi</div><div class="stat-value" id="eco-inflation">1,57%</div><div class="stat-note">y-on-y, Des 2024</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Pertumbuhan Ekonomi 2019–2024 (%)</h3>
+        <canvas id="chart-gdp" aria-label="Grafik batang pertumbuhan ekonomi 2019 sampai 2024"></canvas>
+        <p class="panel-note">Kontraksi -2,07% pada 2020 terjadi pada masa pandemi COVID-19; ekonomi pulih di atas 5% sejak 2022.</p>
+      </div>
+      <div class="panel">
+        <h3>Inflasi 2019–2024 (%)</h3>
+        <canvas id="chart-inflation" aria-label="Grafik garis inflasi 2019 sampai 2024"></canvas>
+        <p class="panel-note">Inflasi melonjak ke 5,51% pada 2022, lalu turun ke 1,57% pada 2024 — terendah dalam enam tahun.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>PDB menurut Lapangan Usaha 2024</h3>
+      <p class="panel-note">Pangsa terhadap PDB, persen. Industri pengolahan tetap menjadi lapangan usaha terbesar.</p>
+      <div id="sector-bars"></div>
+    </div>
+  </section>
+
+  <!-- ============ KETENAGAKERJAAN ============ -->
+  <section class="page" id="page-employment">
+    <h2>Ketenagakerjaan, Kemiskinan &amp; Pendidikan</h2>
+    <p class="lead">Pengangguran terbuka turun ke 4,76% pada Agustus 2024, dan kemiskinan turun ke 8,57% pada September 2024 — terendah sepanjang sejarah pencatatan BPS.</p>
+
+    <div class="cards cards-4">
+      <div class="stat-card"><div class="stat-label">Pengangguran Terbuka</div><div class="stat-value" id="emp-tpt">4,76%</div><div class="stat-note">Agustus 2024</div></div>
+      <div class="stat-card"><div class="stat-label">Penduduk Miskin</div><div class="stat-value" id="emp-poverty">8,57%</div><div class="stat-note">September 2024</div></div>
+      <div class="stat-card"><div class="stat-label">IPM</div><div class="stat-value" id="emp-hdi">75,02</div><div class="stat-note">Tahun 2024</div></div>
+      <div class="stat-card"><div class="stat-label">Rata-rata Lama Sekolah</div><div class="stat-value" id="emp-rls">9,08 tahun</div><div class="stat-note">Penduduk 25 tahun ke atas</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Pengangguran Terbuka 2019–2024 (%)</h3>
+        <canvas id="chart-unemployment" aria-label="Grafik garis pengangguran 2019 sampai 2024"></canvas>
+        <p class="panel-note">Pengangguran melonjak ke 7,07% pada 2020, lalu turun bertahap hingga 4,76% pada 2024.</p>
+      </div>
+      <div class="panel">
+        <h3>Penduduk Miskin 2019–2024 (%)</h3>
+        <canvas id="chart-poverty" aria-label="Grafik garis kemiskinan 2019 sampai 2024"></canvas>
+        <p class="panel-note" id="poverty-callout"></p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>IPM Tertinggi menurut Provinsi 2024</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Provinsi</th><th>IPM</th></tr></thead>
+            <tbody id="hdi-table-body"></tbody>
+          </table>
+        </div>
+        <p class="panel-note">IPM nasional 75,02. DKI Jakarta tertinggi (84,15); Papua Pegunungan terendah (60,51).</p>
+      </div>
+      <div class="panel">
+        <h3>Pendidikan 2024</h3>
+        <div class="kv">
+          <div><span>Harapan lama sekolah</span><strong id="emp-hls">13,40 tahun</strong></div>
+          <div><span>Rata-rata lama sekolah</span><strong id="emp-rls2">9,08 tahun</strong></div>
+          <div><span>Angka melek huruf (15+)</span><strong id="emp-literacy">96,53%</strong></div>
+          <div><span>IPM — komponen pendidikan</span><strong>Naik setiap tahun sejak 2020</strong></div>
+        </div>
+        <p class="panel-note">Harapan lama sekolah 13,40 tahun berarti anak usia 7 tahun pada 2024 diperkirakan bersekolah selama 13,40 tahun.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DATA & SUMBER ============ -->
+  <section class="page" id="page-data">
+    <h2>Data &amp; Sumber</h2>
+    <p class="lead">Bandingkan provinsi, telusuri tabel lengkap, dan lihat sumber setiap angka di situs ini.</p>
+
+    <div class="panel">
+      <h3>Bandingkan Provinsi</h3>
+      <div class="controls">
+        <label>Provinsi A <select id="cmp-a"></select></label>
+        <label>Provinsi B <select id="cmp-b"></select></label>
+      </div>
+      <div id="cmp-result"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Tabel Lengkap: Penduduk 38 Provinsi 2024</h3>
+      <div class="controls">
+        <label>Cari provinsi <input type="search" id="data-search" placeholder="cth: Papua, Kalimantan…" autocomplete="off"></label>
+        <span class="panel-note" id="data-count">38 dari 38 provinsi</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Provinsi</th><th>Pulau</th><th>Penduduk (juta)</th><th>Pangsa</th><th>Kepadatan (jiwa/km²)</th><th>IPM</th></tr></thead>
+          <tbody id="data-pop-body"></tbody>
+          <tfoot id="data-pop-total"></tfoot>
+        </table>
+      </div>
+      <p class="panel-note">Angka nasional resmi: 281,6 juta jiwa (BPS, estimasi pertengahan 2024). Jumlah angka provinsi yang dibulatkan dapat sedikit berbeda dari angka nasional.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Pertumbuhan Ekonomi (%)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tahun</th><th>Pertumbuhan</th></tr></thead>
+            <tbody id="data-gdp-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Inflasi (%)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tahun</th><th>Inflasi (y-on-y)</th></tr></thead>
+            <tbody id="data-inf-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-box">
+      <h3>Sumber Data</h3>
+      <p>Semua angka di situs ini adalah angka resmi <strong>Badan Pusat Statistik (BPS)</strong> tahun 2024 yang dibulatkan:</p>
+      <ul>
+        <li>Statistik Indonesia 2025 — jumlah penduduk, PDB, PDB per kapita, inflasi, IPM</li>
+        <li>Berita Resmi Statistik — pertumbuhan ekonomi dan inflasi 2019–2024</li>
+        <li>Keadaan Angkatan Kerja di Indonesia, Agustus 2024 — tingkat pengangguran terbuka 4,76%</li>
+        <li>Profil Kemiskinan di Indonesia, September 2024 — penduduk miskin 8,57% (Maret 2024: 9,03%)</li>
+        <li>Indeks Pembangunan Manusia 2024 — IPM nasional 75,02 dan IPM provinsi</li>
+        <li>Statistik Pendidikan — rata-rata lama sekolah 9,08 tahun, harapan lama sekolah 13,40 tahun, angka melek huruf 96,53%</li>
+      </ul>
+      <p>Angka per provinsi dibulatkan ke satu desimal; angka persen dibulatkan ke dua desimal. Situs ini bukan situs resmi BPS dan tidak berafiliasi dengan BPS.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Statistik Indonesia · Data: Badan Pusat Statistik (BPS), 2024 · Angka dibulatkan dari publikasi resmi BPS.</p>
+  </div>
+</footer>
+
+<script src="format.js"></script>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
